@@ -277,7 +277,9 @@ The primary view is a GTK `TreeView` backed by a lazy tree model:
 - large file lists are fetched in internal chunks and appended below the
   selected directory; user-visible pagination controls are not required
 - `Left` selects the parent row; `Right` expands a directory/archive row and
-  selects its first materialized child
+  selects its first materialized child, or selects the parent directory of a
+  file/archive-member row; `Return` toggles a directory row. File context menus
+  also offer collapsing to the parent directory.
 - sorting is explicit and stable for sortable views; paged repository Blob
   tables keep backend order
 - loading and error placeholder nodes are visible states
