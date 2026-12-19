@@ -6,9 +6,9 @@ in the backend's
 completed behavior is listed in [`CHANGELOG.md`](CHANGELOG.md) and summarized in
 [`docs/GUI-REDESIGN.md`](docs/GUI-REDESIGN.md).
 
-## Current status (2026-11-20)
+## Current status (2026-12-19)
 
-- Version `0.15.0`; JSON and repository tabs both use `CatalogBackend`.
+- Version `0.16.0`; JSON and repository tabs both use `CatalogBackend`.
 - JSON tabs have explicit document sessions with modified markers,
   Save/Revert, and save/discard/cancel prompts; SQLite tabs remain
   transactional.
@@ -22,7 +22,7 @@ completed behavior is listed in [`CHANGELOG.md`](CHANGELOG.md) and summarized in
   parent directory; `Return` toggles directory nodes.
 - The GUI Xvfb display job and the shared CLI/GTK operation matrix are green;
   `testing` collects integration work and `main` follows on request without
-  deployments. GUI verification: 80 tests, coverage 36.66 %, display suite and
+  deployments. GUI verification: 80 tests, coverage 36.51 %, display suite and
   build clean.
 - A repository file can be rescanned from the tree context menu. The metadata
   dialog runs with that file as scope, so one archive or media file is
@@ -35,7 +35,7 @@ completed behavior is listed in [`CHANGELOG.md`](CHANGELOG.md) and summarized in
 
 ## P0 — Prepare the next GUI release
 
-Target: `0.15.0` (feature release, paired with backend `26.18.0`).
+Target: `0.16.0` (feature release, paired with backend `26.22.0`).
 
 - [x] Release `0.13.0` is complete: changelog, paired backend release,
       Arch/Fedora/Debian/Flatpak metadata, and the Flatpak source hash are
@@ -47,6 +47,9 @@ Target: `0.15.0` (feature release, paired with backend `26.18.0`).
       committed.
 - [x] Release `0.15.0` is complete: single-file metadata rescans from the tree
       context menu, paired backend `26.18.0`, and refreshed packaging metadata.
+- [x] Release `0.16.0` verification: GUI full gate (80 tests, 36.51 %
+      coverage), release build, Xvfb display suite, paired backend `26.22.0`,
+      packaging metadata, and tag `v0.16.0`.
 - [ ] Run the
       [`backend release checklist`](https://github.com/cschlote/DosierSkanilo/blob/main/docs/RELEASE-CHECKLIST.md)
       end to end for the next paired release. Automated gates, tags, Flatpak
@@ -58,6 +61,17 @@ Target: `0.15.0` (feature release, paired with backend `26.18.0`).
       Debian, Arch, and Fedora packages build, install, start, and remove
       cleanly. The GUI Flatpak manifest builds the GUI and backend from source
       and the built app runs.
+
+## Release 0.16.0 — tree parent navigation
+
+- [x] GUI full gate: 80 tests, coverage 36.51 %, and release build clean.
+- [x] Xvfb display suite passed with the JSON and SQLite 95,001-record smoke
+      loads.
+- [x] Backend `26.22.0` full gate passed.
+- [x] `CHANGELOG.md` and packaging metadata use `0.16.0` and backend
+      `26.22.0`; `scripts/validate-release.sh v0.16.0` passes.
+- [x] Release commit and tag `v0.16.0` are created; the Flatpak source hash
+      follows in an untagged commit on `main`.
 
 ## Release 0.15.0 — single-file metadata rescan
 

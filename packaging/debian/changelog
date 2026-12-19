@@ -1,3 +1,11 @@
+dosierskanilo-gui (0.16.0-1) unstable; urgency=medium
+
+  * Release GUI 0.16.0 for DosierSkanilo 26.22.0 with tree parent-directory
+    navigation via Right and the file context menu, and explicit Return
+    directory toggling.
+
+ -- Carsten Schlote <schlote@vahanus.net>  Sat, 19 Dec 2026 00:00:00 +0000
+
 dosierskanilo-gui (0.15.0-1) unstable; urgency=medium
 
   * Release GUI 0.15.0 for DosierSkanilo 26.18.0 with per-file metadata
