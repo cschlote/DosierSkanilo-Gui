@@ -122,7 +122,8 @@ import ui.splitterlayout : clampSplitPosition, clampPreviewSplitPosition,
     defaultPreviewSplitPosition;
 import ui.nestedentrysignals : NestedPageActivation, bindNestedPageActivation,
     nestedEntryReplyMatches;
-import ui.directoryactions : toggleDirectoryExpansion, toggleDirectorySubtree;
+import ui.directoryactions : selectParentTreeNode,
+    toggleDirectoryExpansion, toggleDirectorySubtree;
 import ui.directoryloading : loadExpandedDirectoryPlaceholders;
 import ui.documentpage : loadDocumentPageUi;
 import ui.detailswidgets : setDetailEntry,
@@ -3452,6 +3453,9 @@ int runMainWindow(string[] args, ref CliOptions cli)
             menu.append(new MenuItem((MenuItem _) {
                 updateSelectedRowDetails(document);
             }, "Show details", false));
+            menu.append(new MenuItem((MenuItem _) {
+                selectParentTreeNode(document.directoryTreeView, true);
+            }, "Collapse to parent directory", false));
             if (rescanSelectedFileAction !is null)
             {
                 menu.append(new MenuItem((MenuItem _) {
@@ -4088,6 +4092,16 @@ int runMainWindow(string[] args, ref CliOptions cli)
             if (key.keyval == GdkKeysyms.GDK_Left)
             {
                 document.pendingTreeFirstChildNodeId = "";
+                document.syncingTreeSelection = true;
+                const selectedParent = selectParentTreeNode(
+                    document.directoryTreeView);
+                document.syncingTreeSelection = false;
+                return selectedParent;
+            }
+            if (key.keyval == GdkKeysyms.GDK_Return
+                || key.keyval == GdkKeysyms.GDK_ISO_Enter
+                || key.keyval == GdkKeysyms.GDK_KP_Enter)
+            {
                 auto model = document.directoryTreeView.getModel();
                 auto selection = document.directoryTreeView.getSelection();
                 TreeModelIF selectedModel;
@@ -4095,12 +4109,11 @@ int runMainWindow(string[] args, ref CliOptions cli)
                 if (model is null
                     || !selection.getSelected(selectedModel, selected))
                     return false;
-                TreeIter parent;
-                if (!model.iterParent(parent, selected))
+                const auto kind = model.getValueString(selected, 1);
+                if (kind != "Directory" && kind != "ArchiveDirectory")
                     return false;
-                document.syncingTreeSelection = true;
-                selection.selectIter(parent);
-                document.syncingTreeSelection = false;
+                toggleDirectoryExpansion(document.directoryTreeView,
+                    model.getPath(selected));
                 return true;
             }
             if (key.keyval != GdkKeysyms.GDK_Right)
@@ -4114,6 +4127,8 @@ int runMainWindow(string[] args, ref CliOptions cli)
                 || !selection.getSelected(selectedModel, selected))
                 return false;
             const auto kind = model.getValueString(selected, 1);
+            if (kind == "File" || kind == "ArchiveMember")
+                return selectParentTreeNode(document.directoryTreeView);
             if (kind != "Directory" && kind != "ArchiveDirectory")
                 return false;
             const auto nodeId = model.getValueString(selected, TREE_COL_NODE_ID);

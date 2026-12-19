@@ -17,6 +17,9 @@ completed behavior is listed in [`CHANGELOG.md`](CHANGELOG.md) and summarized in
   members through the shared cache. Optional same-directory sibling prefetch
   warms neighboring members behind a preview into the cache (disabled by
   default).
+- Tree navigation adds parent-directory jumps from file/archive-member rows
+  with `Right` and a file context-menu action that selects and collapses the
+  parent directory; `Return` toggles directory nodes.
 - The GUI Xvfb display job and the shared CLI/GTK operation matrix are green;
   `testing` collects integration work and `main` follows on request without
   deployments. GUI verification: 80 tests, coverage 36.66 %, display suite and

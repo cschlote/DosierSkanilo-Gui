@@ -113,8 +113,11 @@ pattern. Known file references can be navigated independently of the blob row.
   - `Edit`: filter actions, metrics reset, preferences
   - `Help`: shortcuts, about
 - toolbar with load/filter controls
-- primary lazy directory `TreeView`; `Left` selects the parent row and `Right`
-  expands a directory/archive row and selects its first materialized child
+- primary lazy directory `TreeView`; `Left` selects the parent row, `Right`
+  expands a directory/archive row and selects its first materialized child or
+  selects the parent of a file/archive member row, and `Return` toggles a
+  directory row; file context menus include a collapse-to-parent-directory
+  action
 - alternative blob table: sortable ListStore rows for JSON and full-list views,
   plus a non-sortable virtual cursor-backed model for paged repositories
 - split-view details column and Previewer, separated by a horizontal splitter

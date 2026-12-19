@@ -11,6 +11,39 @@ import gtk.TreeModelIF;
 import gtk.TreePath;
 import gtk.TreeView;
 
+/** Select the parent row of the current tree selection.
+ *
+ * Moves the cursor and scrolls the view so the parent row is visible. When
+ * `collapseParent` is true the parent row is collapsed after selecting it.
+ *
+ * Params:
+ *     treeView = View whose selected row has a parent.
+ *     collapseParent = Whether to collapse the parent row after selection.
+ * Returns: `true` when a parent row existed and was selected.
+ */
+bool selectParentTreeNode(TreeView treeView, bool collapseParent = false)
+{
+    auto model = treeView.getModel();
+    if (model is null)
+        return false;
+    auto selection = treeView.getSelection();
+    TreeModelIF selectedModel;
+    TreeIter selected;
+    if (!selection.getSelected(selectedModel, selected))
+        return false;
+    TreeIter parent;
+    if (!model.iterParent(parent, selected))
+        return false;
+    selection.selectIter(parent);
+    auto parentPath = model.getPath(parent);
+    if (parentPath is null)
+        return false;
+    if (collapseParent && treeView.rowExpanded(parentPath))
+        treeView.collapseRow(parentPath);
+    treeView.scrollToCell(parentPath, null, true, 0.5f, 0.0f);
+    return true;
+}
+
 /** Toggle one directory row without recursively opening its descendants.
  *
  * Params:
@@ -104,6 +137,23 @@ unittest
     auto childPath = store.getPath(child);
     auto leafPath = store.getPath(leafDirectory);
 
+    assert(treeView.expandRow(rootPath, false));
+    assert(treeView.expandRow(childPath, false));
+    assert(treeView.expandRow(leafPath, false));
+    treeView.getSelection().selectIter(file);
+    assert(selectParentTreeNode(treeView));
+    TreeModelIF selectedModel;
+    TreeIter selected;
+    assert(treeView.getSelection().getSelected(selectedModel, selected));
+    assert(selectedModel.getValueString(selected, 0) == "leaf");
+
+    treeView.getSelection().selectIter(file);
+    assert(selectParentTreeNode(treeView, true));
+    assert(treeView.getSelection().getSelected(selectedModel, selected));
+    assert(selectedModel.getValueString(selected, 0) == "leaf");
+    assert(!treeView.rowExpanded(leafPath));
+
+    treeView.collapseRow(rootPath);
     toggleDirectoryExpansion(treeView, rootPath);
     assert(treeView.rowExpanded(rootPath));
     toggleDirectoryExpansion(treeView, rootPath);

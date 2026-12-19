@@ -68,8 +68,9 @@ For the filtered TreeView model and GC-friendly GUI algorithm design, see
 The GUI focuses on a traditional desktop workflow:
 
 - menu bar (`File`, `Edit`, `Tools`, `Help`)
-- keyboard shortcuts, including tree navigation with `Left` (select parent) and
-  `Right` (expand and select the first child)
+- keyboard shortcuts, including tree navigation with `Left` or `Right` on a
+  file/media row (select parent), `Right` on a directory (expand and select
+  the first child), and `Return` to toggle a directory node
 - preferences dialog
 - sortable table view for JSON and full-list results; paged repository Blob
   tables keep backend order
@@ -128,8 +129,9 @@ complete catalog and derived index in memory.
 - expand archive files lazily, including nested archives and synthesized inner
   directories; selecting a member extracts it internally into the shared cache
   and previews it
-- navigate the tree with `Left` (select parent) and `Right` (expand and select
-  the first child)
+- navigate the tree with `Left` (select parent), `Right` (expand a directory or
+  select the parent of a media/file row), and `Return` (toggle a directory);
+  file context menus can also collapse to the parent directory
 - text filter by file name and SHA1
 - media, file type, archive, and torrent presence filters
 - sortable table columns in JSON and full-list views; paged repository Blob
