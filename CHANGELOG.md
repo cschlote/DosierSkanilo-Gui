@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## Release 0.16.0 - 2026-12-19
+
+Pairs with DosierSkanilo 26.22.0.
+
 - In the directory tree, `Right` on a file or archive-member row now moves the
   cursor and scrolls to its parent directory, where `Return` toggles the
   directory node. File context menus add a "Collapse to parent directory"
