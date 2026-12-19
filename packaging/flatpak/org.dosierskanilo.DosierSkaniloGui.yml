@@ -32,7 +32,7 @@ modules:
       - type: archive
         dest: DosierSkanilo-Gui
         url: https://gitlab.vahanus.net/dlang/dosierskanilo-gui/-/archive/v0.16.0/dosierskanilo-gui-v0.16.0.tar.gz
-        sha256: SKIP
+        sha256: 345eee1f31f2d324ea8226fd8140e13d58ad84f72eefcac6c7d1c8376f83e4ee
       - type: archive
         dest: DosierSkanilo
         url: https://github.com/cschlote/DosierSkanilo/archive/refs/tags/v26.22.0.tar.gz
